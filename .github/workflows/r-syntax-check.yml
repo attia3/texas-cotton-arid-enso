@@ -1,4 +1,4 @@
-name: R syntax check
+name: R workflow checks
 
 on:
   push:
@@ -20,6 +20,7 @@ jobs:
       - name: Verify required files
         run: |
           test -f scripts/compute_arid_batch.R
+          test -f scripts/make_relative_yield_departures.R
           test -f inputs/enso_years_1975_2025.csv
           test -f inputs/texas_cotton_area.geojson
 
@@ -28,3 +29,6 @@ jobs:
           Rscript -e 'files <- list.files("scripts", pattern = "[.]R$", full.names = TRUE);
           invisible(lapply(files, parse));
           message("Parsed ", length(files), " R scripts successfully.")'
+
+      - name: Check Figure 6 year selection
+        run: Rscript --vanilla scripts/check_relative_yield_departures.R

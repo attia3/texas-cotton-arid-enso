@@ -39,6 +39,8 @@ Required columns:
 
 The exact 51-row table used by the workflow is included. The manuscript uses annual mean ONI thresholds of ≥0.5 for El Niño, ≤−0.5 for La Niña, and Neutral otherwise; this is a study-specific annual aggregation rather than NOAA’s official sustained three-month event definition.
 
+The included table assigns 10 El Niño, 11 La Niña, and 30 Neutral years. For the revised relative-yield departure analysis, Neutral years remain part of the 51-year baseline; they are not the reference category. Keep the boundary and ENSO table from the same Git revision when repeating the analysis.
+
 ## Downloaded during execution
 
 The scripts retrieve NOAA GHCN-Daily observations, nClimGrid-Daily fields, gridMET fields, and Census cartographic boundaries. Keep their caches under `outputs/` or another ignored local directory.

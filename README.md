@@ -9,7 +9,8 @@ The repository includes the derived cotton-area boundary and the exact annual EN
 1. Convert CDL class 2 (cotton) to an approximately 5-km cotton-area footprint.
 2. Discover and download a spatially thinned NOAA GHCN-Daily station network.
 3. Download nClimGrid-Daily and gridMET inputs, bias-correct precipitation and temperature, calculate phase-specific ARID, and estimate annual relative yield and yield loss.
-4. Generate summary plots and tables, including ENSO composites (see the plotting note below).
+4. Generate summary plots and tables, including ENSO composites.
+5. Calculate the revised Figure 6 relative-yield departures from the 1975–2025 all-year mean.
 
 ## Repository structure
 
@@ -20,11 +21,14 @@ scripts/
   compute_arid_batch.R
   build_arid_texas_cotton_phenology_yield.R
   make_manuscript_figures.R
+  make_relative_yield_departures.R
+  check_relative_yield_departures.R
 inputs/
   README.md
   enso_years_1975_2025.csv
   texas_cotton_area.geojson
 examples/
+  README.md
   locations_template.csv
 outputs/
   README.md
@@ -116,7 +120,7 @@ Rscript scripts/compute_arid_batch.R \
 
 ### 4. Generate summary plots and tables
 
-The included [plotting script](scripts/make_manuscript_figures.R) reflects an earlier draft and does not reproduce the revised manuscript figures exactly. In particular, the script maps changes in modeled relative yield loss against Neutral years. The revised manuscript’s Figure 6 instead maps departures in modeled relative yield from the 1975–2025 all-year mean. The core workflow generates the annual relative-yield rasters from which those revised departures can be calculated.
+This script generates summary plots for an earlier draft, including relative-yield-loss departures from Neutral years. It does not reproduce the final manuscript figure set.
 
 ```bash
 Rscript scripts/make_manuscript_figures.R \
@@ -124,6 +128,19 @@ Rscript scripts/make_manuscript_figures.R \
   inputs/texas_cotton_area.geojson \
   outputs/texas_cotton_noaa/texas_cotton_station_catalog.csv
 ```
+
+### 5. Map the revised Figure 6 contrasts
+
+Run the [relative-yield departure script](scripts/make_relative_yield_departures.R) after generating all 51 annual relative-yield rasters:
+
+```bash
+Rscript scripts/make_relative_yield_departures.R \
+  outputs/texas_cotton_grid \
+  inputs/texas_cotton_area.geojson \
+  inputs/enso_years_1975_2025.csv
+```
+
+The script subtracts the 1975–2025 cellwise mean modeled relative yield from the El Niño and La Niña composites using the fixed annual ENSO table. Neutral years contribute to the all-year reference; they are not the reference category. The script writes the reference and departure GeoTIFFs and a two-panel PNG; see [output paths](outputs/README.md).
 
 ## Primary data sources
 

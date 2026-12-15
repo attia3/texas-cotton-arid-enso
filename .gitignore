@@ -15,6 +15,8 @@ CroplandTX/
 *.tif
 *.tiff
 *.ovr
+*.tif.aux.xml
+*.tiff.aux.xml
 *.nc
 *.grd
 *.gpkg

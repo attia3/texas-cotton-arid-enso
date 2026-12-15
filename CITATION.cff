@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the metadata below."
+message: "If you use this workflow, cite it using the metadata below and report the Git commit used."
 type: software
 title: "Texas Cotton ARID–ENSO Analysis"
 authors:
@@ -10,8 +10,9 @@ license: MIT
 date-released: 2026-09-25
 abstract: >-
   R workflow for phenology-based Agricultural Reference Index for Drought
-  modeling, relative cotton yield loss, and ENSO composites across Texas
-  cotton-growing areas from 1975 through 2025.
+  modeling, modeled relative cotton yield, and ENSO composites across Texas
+  cotton-growing areas from 1975 through 2025. The relative-yield departure
+  workflow compares ENSO composites with the all-year mean.
 keywords:
   - cotton
   - drought
