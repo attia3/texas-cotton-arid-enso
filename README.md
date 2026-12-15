@@ -1,6 +1,6 @@
 # Texas Cotton ARID–ENSO Analysis
 
-R workflow supporting the manuscript **“A Phenology-Based Agricultural Reference Index for Mapping Texas Cotton Drought Stress and Relative Yield.”** The analysis combines a Cropland Data Layer (CDL) cotton footprint, NOAA station and gridded weather data, a phenology-aware Agricultural Reference Index for Drought (ARID) model, a relative-yield response equation, and ENSO classifications for 1975–2025.
+R workflow supporting the manuscript **“A Phenology-Based Gridded Framework for Mapping Cotton Drought Stress and Relative Yield across Texas.”** The analysis combines a Cropland Data Layer (CDL) cotton footprint, NOAA station and gridded weather data, a phenology-aware Agricultural Reference Index for Drought (ARID) model, a relative-yield response equation, and ENSO classifications for 1975–2025.
 
 The repository includes the derived cotton-area boundary and the exact annual ENSO table used by the workflow. Large weather downloads, caches, and derived rasters are regenerated locally and are not stored in Git.
 
@@ -9,7 +9,7 @@ The repository includes the derived cotton-area boundary and the exact annual EN
 1. Convert CDL class 2 (cotton) to an approximately 5-km cotton-area footprint.
 2. Discover and download a spatially thinned NOAA GHCN-Daily station network.
 3. Download nClimGrid-Daily and gridMET inputs, bias-correct precipitation and temperature, calculate phase-specific ARID, and estimate annual relative yield and yield loss.
-4. Produce manuscript figures and summary tables, including ENSO composites.
+4. Generate summary plots and tables, including ENSO composites (see the plotting note below).
 
 ## Repository structure
 
@@ -34,7 +34,7 @@ Large downloaded or derived rasters, NetCDF files, station observations, and mod
 
 ## Requirements
 
-- R 4.1 or newer
+- R 4.1 or newer (the manuscript analysis used R 4.2.2; exact package versions from that run were not archived)
 - R packages: `terra`, `sf`, `jsonlite`, `ggplot2`, `dplyr`, and `viridis`
 - System geospatial libraries required by `sf` and `terra` (commonly GDAL, GEOS, and PROJ)
 - A free [NOAA Climate Data Online token](https://www.ncdc.noaa.gov/cdo-web/token)
@@ -114,7 +114,9 @@ Rscript scripts/compute_arid_batch.R \
   outputs/arid_locations
 ```
 
-### 4. Create manuscript figures and tables
+### 4. Generate summary plots and tables
+
+The included [plotting script](scripts/make_manuscript_figures.R) reflects an earlier draft and does not reproduce the revised manuscript figures exactly. In particular, the script maps changes in modeled relative yield loss against Neutral years. The revised manuscript’s Figure 6 instead maps departures in modeled relative yield from the 1975–2025 all-year mean. The core workflow generates the annual relative-yield rasters from which those revised departures can be calculated.
 
 ```bash
 Rscript scripts/make_manuscript_figures.R \
